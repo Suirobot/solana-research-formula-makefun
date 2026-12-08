@@ -16,10 +16,10 @@ const OUT = "/output/entry.txt";
 // alerts only on threshold breaks with dedup, and fails loudly.
 const STEPS = [
   "DAILY SOLANA RESEARCH LOOP — 05:30 UTC cron (Python, Docker):",
-  "1) INGEST: Helius API (top-500 wallet flows, program activity), Birdeye (DEX volume), Pyth (SOL price), DefiLlama (TVL), LunarCrush (sentiment).",
-  "2) SCORE: GPT-4o-mini ranks movers; z-score every metric vs its 30-day median.",
+  "1) INGEST: Helius (smart-wallet flows, program activity), Birdeye (DEX volume), Pyth (SOL price), DefiLlama (TVL), LunarCrush (sentiment).",
+  "2) SCORE: GPT-4o-mini ranks movers by z-score vs 30-day median.",
   "3) ALERT if |z|>3 and 24h volume >$1M: P1 to Telegram + PagerDuty (re-pings every 30m until acked), P2 into the digest. Dedup: Redis key per token+signal, 6h cooldown.",
-  "4) FAIL-SAFE: on HTTP 429 or any error, 3 retries with exponential backoff; a missing feed raises a DATA GAP alert, never silence; 07:00 heartbeat digest even on quiet days.",
+  "4) FAIL-SAFE: on 429/errors, 3 retries with exponential backoff; a missing feed raises a DATA GAP alert, never silence; 07:00 heartbeat digest even on quiet days.",
 ];
 const ENTRY = STEPS.join(" ");
 
